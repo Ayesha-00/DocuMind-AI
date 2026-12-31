@@ -308,6 +308,11 @@ if uploaded_file is not None:
         # 11. GEMINI AI ASSISTANT
         # --------------------------------------------------
 
+        
+        # --------------------------------------------------
+        # 11. GEMINI AI ASSISTANT
+        # --------------------------------------------------
+
         st.divider()
 
         st.header("AI Invoice Summary")
@@ -323,28 +328,29 @@ if uploaded_file is not None:
                 "Gemini is analyzing your invoice..."
             ):
 
-                try:
+                result = generate_invoice_summary(
+                    invoice_data,
+                    validation_results
+                )
 
-                    summary = generate_invoice_summary(
-                        invoice_data,
-                        validation_results
-                    )
+            if result["success"]:
 
-                    st.success(
-                        "AI Summary Generated Successfully!"
-                    )
+                st.success(
+                    "AI Summary Generated Successfully!"
+                )
 
-                    st.markdown(summary)
+                st.markdown(result["summary"])
 
-                except RuntimeError as error:
+            else:
 
-                    st.warning(str(error))
+                st.warning(result["message"])
 
-                except Exception as error:
+                st.info(
+                    "Your invoice extraction and validation "
+                    "are complete. You can still save the invoice "
+                    "and view your analytics."
+                )
 
-                    st.error(
-                        f"Unexpected error: {error}"
-                    )
 
 
         # --------------------------------------------------
