@@ -1,0 +1,16 @@
+# Virtual environment
+venv/
+
+# Environment variables and API keys
+.env
+
+# Python cache files
+__pycache__/
+*.pyc
+
+# Data and generated outputs
+data/
+outputs/
+
+# IDE settings
+.vscode/
