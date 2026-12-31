@@ -1,23 +1,24 @@
 # DocuMind AI
+
 ### An Agentic Multimodal AI System for Intelligent Business Document Processing
 
 ## Overview
 
-DocuMind AI is an intelligent business document processing system designed to automate the extraction, validation, analysis, and summarization of invoice information.
+DocuMind AI is an AI-powered business document processing application designed to automate invoice information extraction, validation, analysis, and summarization.
 
-The application allows users to upload invoices in PDF and image formats. It uses OCR, Natural Language Processing, Generative AI, and Agentic AI workflows to extract relevant information, validate financial data, identify potential issues, and generate meaningful invoice summaries.
+The system allows users to upload invoices in PDF and image formats. It combines Computer Vision, OCR, Natural Language Processing, Generative AI, and Agentic AI orchestration to extract relevant information, verify invoice data, identify potential issues, and generate natural-language summaries.
 
 ## Key Features
 
 - **Multimodal Document Processing:** Supports PDF, JPG, JPEG, and PNG invoices.
-- **Optical Character Recognition (OCR):** Extracts text from scanned documents and images.
+- **Optical Character Recognition:** Uses EasyOCR and OpenCV to extract text from scanned documents and images.
 - **Information Extraction:** Identifies vendor details, invoice numbers, dates, amounts, payment status, and line items.
 - **Automated Data Validation:** Checks required fields, financial calculations, and invoice date sequences.
-- **Duplicate Detection:** Prevents duplicate invoice records from being saved.
-- **AI-Powered Summaries:** Generates natural-language invoice summaries using the Gemini API.
-- **Agentic Workflow:** Uses LangGraph to orchestrate document extraction and validation.
-- **Database Management:** Stores validated invoice records using SQLite.
-- **Analytics Dashboard:** Displays invoice metrics, payment status, financial summaries, and vendor analytics.
+- **Duplicate Detection:** Identifies duplicate invoices and prevents duplicate records from being saved.
+- **AI-Powered Summarization:** Uses Google Gemini to generate natural-language invoice summaries.
+- **Agentic Workflow:** Uses LangGraph to coordinate invoice extraction and validation steps.
+- **Database Management:** Stores invoice information using SQLite.
+- **Analytics Dashboard:** Presents invoice metrics, payment status, financial summaries, and vendor analytics.
 
 ## Technologies Used
 
@@ -25,21 +26,30 @@ The application allows users to upload invoices in PDF and image formats. It use
 |---|---|
 | Programming Language | Python |
 | User Interface | Streamlit |
-| Computer Vision & OCR | OpenCV, EasyOCR |
-| Document Processing | PyMuPDF |
-| NLP & Information Extraction | Python, Regular Expressions |
+| Computer Vision and OCR | OpenCV, EasyOCR |
+| PDF Processing | PyMuPDF |
+| Information Extraction | Python, Regular Expressions |
 | Generative AI | Google Gemini API |
-| Agentic AI | LangGraph |
+| Agent Orchestration | LangGraph |
 | Database | SQLite |
 | Data Analysis | Pandas |
-| Visualization | Plotly |
+| Data Visualization | Plotly |
+
+## System Workflow
+
+1. **Document Upload:** The user uploads an invoice in PDF or image format.
+2. **Text Extraction:** The document processor extracts text using PDF processing or OCR.
+3. **Information Extraction:** Relevant invoice fields and line items are identified.
+4. **Agent Orchestration:** LangGraph coordinates the extraction and validation workflow.
+5. **Data Validation:** Financial calculations, required fields, and date sequences are checked.
+6. **Database Storage:** Valid invoices are saved to the SQLite database, with duplicate detection.
+7. **AI Summarization:** Google Gemini generates a natural-language invoice summary.
+8. **Analytics:** Saved invoice records are used to generate dashboard metrics and visualizations.
 
 ## Project Structure
 
 ```text
 DocuMind-AI/
-│
-├── app/
 │
 ├── modules/
 │   ├── document_processor.py
@@ -51,6 +61,13 @@ DocuMind-AI/
 │   └── analytics.py
 │
 ├── tests/
+│   ├── test_ocr.py
+│   ├── test_information_extractor.py
+│   ├── test_data_validator.py
+│   ├── test_database.py
+│   ├── test_ai_assistant.py
+│   ├── test_agent_orchestrator.py
+│   └── test_analytics.py
 │
 ├── main.py
 ├── requirements.txt
@@ -87,7 +104,7 @@ pip install -r requirements.txt
 
 ### 4. Configure the Gemini API key
 
-Create a `.env` file in the project root:
+Create a `.env` file in the project root directory and add:
 
 ```env
 GEMINI_API_KEY=your_gemini_api_key
@@ -107,15 +124,17 @@ The application will open in your web browser.
 
 ## Testing
 
-The project includes tests for its major components, including:
+The project includes individual tests for its major components:
 
-- OCR and document processing
-- Invoice information extraction
-- Financial and date validation
-- Database operations
-- AI-powered summaries
-- Agent orchestration
-- Invoice analytics
+| Test Module | Purpose |
+|---|---|
+| `test_ocr.py` | Document text extraction |
+| `test_information_extractor.py` | Invoice field extraction |
+| `test_data_validator.py` | Financial and date validation |
+| `test_database.py` | Database operations and duplicate detection |
+| `test_ai_assistant.py` | AI-powered invoice summaries |
+| `test_agent_orchestrator.py` | LangGraph workflow |
+| `test_analytics.py` | Invoice analytics |
 
 Run individual tests from the project root:
 
@@ -123,9 +142,20 @@ Run individual tests from the project root:
 python -m tests.test_ocr
 python -m tests.test_information_extractor
 python -m tests.test_data_validator
+python -m tests.test_database
+python -m tests.test_ai_assistant
 python -m tests.test_agent_orchestrator
 python -m tests.test_analytics
 ```
+
+Some tests may require a configured Gemini API key or access to the external API.
+
+## Limitations
+
+- Extraction accuracy depends on document quality, image clarity, and invoice layout.
+- Low-quality, blurred, or heavily distorted documents may not produce reliable text extraction.
+- Invoice information extraction is designed around supported invoice patterns and may require adaptation for unfamiliar formats.
+- AI summary generation depends on the availability and response time of the Gemini API.
 
 ## Future Improvements
 
@@ -137,8 +167,8 @@ python -m tests.test_analytics
 
 ## Project Status
 
-The core invoice processing workflow, validation, database integration, AI summarization, agent orchestration, and analytics dashboard have been implemented and tested.
+The core invoice processing workflow, OCR-based document extraction, information extraction, financial validation, database integration, AI summarization, LangGraph orchestration, and analytics dashboard have been implemented and tested.
 
 ---
 
-**DocuMind AI** — Making business document processing smarter and more efficient.
+**DocuMind AI — Making business document processing smarter and more efficient.**
