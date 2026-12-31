@@ -63,7 +63,7 @@ DocuMind-AI/
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/DocuMind-AI.git
+git clone https://github.com/Ayesha-00/DocuMind-AI.git
 cd DocuMind-AI
 ```
 
